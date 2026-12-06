@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22303c">
+  <title>Lamp Table · Signal Table</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lamp.css">
+  <script type="module" src="src/lampapp.mjs"></script>
+</head>
+<body>
+  <header class="banner lamp-banner">
+    <div class="mast">
+      <div><p class="kicker">A board of confusing lamps</p><h1>Lamp Table</h1></div>
+      <div class="file-actions">
+        <a class="file" href="index.html">Signal Table</a>
+        <a class="file" href="workorder.html">Work orders</a>
+        <a class="file" href="verify.html">Lamp stations</a>
+        <button id="save" type="button">Save shift</button>
+        <label class="file">Open shift<input id="load" type="file" accept=".json,application/json"></label>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <nav id="sources" aria-label="Lamp boards"></nav>
+    <div class="workbench">
+      <div class="stack">
+        <section class="panel" aria-labelledby="matrix-heading">
+          <div class="panel-title"><div><p class="kicker">Original Signal 3x3 tiles</p><h2 id="matrix-heading">Payoff board</h2></div><span id="lot" class="tag"></span></div>
+          <p>Each tile is the row player's score. Read all nine before placing tickets or opening cards.</p>
+          <div id="board"></div>
+          <div id="certificate"></div>
+          <div class="actions">
+            <button id="original" type="button">Download original CSV</button>
+            <button id="analysis" type="button">Download 32-face analysis</button>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="play-heading">
+          <div class="panel-title"><div><p class="kicker">Private draw</p><h2 id="play-heading">Lamp round</h2></div></div>
+          <div id="game"></div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="panel" aria-labelledby="deck-heading">
+          <div class="panel-title"><div><p class="kicker">Eight equal slots</p><h2 id="deck-heading">Ticket rack &amp; cards</h2></div><span id="seal" class="tag"></span></div>
+          <div id="rack"></div>
+          <div id="cards"></div>
+          <div id="planner"></div>
+        </section>
+        <section class="panel" aria-labelledby="analysis-heading">
+          <div class="panel-title"><div><p class="kicker">Class-conditioned analysis</p><h2 id="analysis-heading">Lamp analysis</h2></div></div>
+          <div id="analysis-panel"></div>
+          <div class="actions">
+            <button id="png-new" type="button">Download new calibration PNG</button>
+            <button id="png-old" type="button">Download old calibration PNG</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <canvas id="card" width="324" height="176" hidden></canvas>
+  </main>
+</body>
+</html>

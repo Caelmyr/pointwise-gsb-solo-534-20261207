@@ -10,6 +10,26 @@ export const threshold = 10; // Eighths of one point.
 export const defaultLimits = kind => ({fee: kind === 'Signal' ? 8 : 7, minimum: kind === 'Signal' ? 0 : -8});
 export const examples = Object.freeze({Split: '11000202', Balanced: '11000022'});
 
+// Lamp boards: each entry is the eight real flip counts (one calibration card per slot).
+export const lampBoards = Object.freeze({
+  Pair: [2, 2, 2, 2, 0, 0, 0, 0],
+  Offset: [2, 2, 2, 0, 0, 0, 0, 2],
+  Uneven: [2, 0, 2, 0, 2, 0, 2, 0],
+  Uniform: [1, 1, 1, 1, 1, 1, 1, 1]
+});
+export const lampDeck = '11000022';
+export const unevenProbeDeck = '11000202';
+export const lampDesks = ['Good', 'Drift', 'Covered'];
+export const lampGate = 40; // Numerator over 32, i.e. 5/4.
+export const lampDefaultLimits = {fee: 8, minimum: 0};
+export const lampReadOrder = [0, 2, 4, 6, 1, 3, 5, 7];
+export const driftProfile = [2, 2, 2, 0, 0, 0, 0, 2];
+
+export function lampLimitsValid(limits) {
+  return Number.isInteger(limits?.fee) && limits.fee >= 0 && limits.fee <= 16 &&
+    Number.isInteger(limits.minimum) && limits.minimum >= -96 && limits.minimum <= 80;
+}
+
 export function localPlate(kind, dock, cell) {
   const dockIndex = docks(kind).indexOf(dock);
   if (dockIndex < 0 || !orderedReads(kind).includes(cell)) throw new Error('The local plate is absent.');

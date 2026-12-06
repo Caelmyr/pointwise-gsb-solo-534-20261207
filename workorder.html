@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamp work orders · 390 cold page</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lamp.css">
+  <script type="module" src="src/workorder.mjs"></script>
+</head>
+<body class="cold">
+  <header class="banner lamp-banner"><div class="mast"><div><p class="kicker">390px cold continuation</p><h1>Work order</h1></div>
+    <div class="file-actions"><a class="file" href="lamp.html">Lamp Table</a><a class="file" href="verify.html">Stations</a></div></div></header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="panel">
+      <p class="kicker">Step 1 · source archive</p>
+      <label class="file">Open lamp shift JSON (real two-blue prefix)<input id="source" type="file" accept=".json,application/json"></label>
+      <div id="source-info" class="summary"></div>
+    </section>
+    <section class="panel" id="order-panel" hidden>
+      <p class="kicker">Step 2 · limits from the real prefix</p>
+      <div class="controls">
+        <label>Fee cap <input id="limit-fee" type="number" min="0" max="16" value="8"></label>
+        <label>Min numerator /32 <input id="limit-min" type="number" min="-96" max="80" value="0"></label>
+        <button id="recalc" type="button" class="primary">Recalculate</button>
+      </div>
+      <div id="plans"></div>
+      <p class="kicker">Step 3 · install the remaining real tickets</p>
+      <div id="install" class="tickets"></div>
+      <div id="order-state" class="summary"></div>
+      <div class="actions">
+        <button id="save-order" type="button">Save work order JSON</button>
+        <button id="sign" type="button" class="primary">Sign completed order</button>
+      </div>
+      <p class="kicker">Resume a saved work order</p>
+      <label class="file">Open work order JSON<input id="order-file" type="file" accept=".json,application/json"></label>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamp verification stations · 390 cold page</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lamp.css">
+  <script type="module" src="src/verify.mjs"></script>
+</head>
+<body class="cold">
+  <header class="banner lamp-banner"><div class="mast"><div><p class="kicker">390px cold verification</p><h1>Lamp stations</h1></div>
+    <div class="file-actions"><a class="file" href="lamp.html">Lamp Table</a><a class="file" href="workorder.html">Work order</a></div></div></header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <section class="panel">
+      <p class="kicker">One sealed source, opened three times</p>
+      <label class="file">Open sealed Uniform 11000022 archive<input id="source" type="file" accept=".json,application/json"></label>
+      <div id="source-info" class="summary"></div>
+      <p class="summary">Every station reads real slot 0 first, then continues 0, 2, 4, 6, 1, 3, 5, 7 on its own page state.</p>
+    </section>
+    <section class="panel" id="stations-panel" hidden>
+      <div class="chips" id="desk-chips"></div>
+      <div id="desk-body"></div>
+      <div class="actions"><button id="desk-csv" type="button">Download station CSV</button></div>
+    </section>
+    <section class="panel" aria-labelledby="old-heading">
+      <div class="panel-title"><div><p class="kicker">Anonymous old calibration PNG</p><h2 id="old-heading">Pending registration</h2></div></div>
+      <p>The card keeps ticket color counts, the flip histogram and total Stripe/Dot lamps only. It cannot name the material.</p>
+      <label class="file">Open old calibration PNG<input id="old-png" type="file" accept="image/png,.png"></label>
+      <canvas id="card" width="324" height="176" hidden></canvas>
+      <div id="old-result"></div>
+      <p class="kicker">Resolve with two genuinely flipped calibration archives</p>
+      <label class="file">Add calibration archive 1<input id="cal1" type="file" accept=".json,application/json"></label>
+      <label class="file">Add calibration archive 2<input id="cal2" type="file" accept=".json,application/json"></label>
+    </section>
+  </main>
+</body>
+</html>
