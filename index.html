@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#281e36">
+  <title>Signal Table</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header class="banner">
+    <div class="mast">
+      <div><p class="kicker">A game of hidden choices</p><h1>Signal Table</h1></div>
+      <div class="file-actions"><button id="save" type="button">Save shift</button><label class="file">Open shift<input id="load" type="file" accept=".json,application/json"></label></div>
+    </div>
+  </header>
+  <main>
+    <p id="notice" role="status" aria-live="polite"></p>
+    <nav id="sources" aria-label="Original tables"></nav>
+    <div class="workbench">
+      <div class="stack">
+        <section class="panel" aria-labelledby="matrix-heading">
+          <div class="panel-title"><div><p class="kicker">Original score tiles</p><h2 id="matrix-heading">Payoff board</h2></div><span id="lot" class="tag"></span></div>
+          <p>Each tile is the row player’s score. The column player receives its opposite.</p>
+          <div id="board"></div>
+          <div id="certificate"></div>
+          <div class="actions"><button id="old" type="button">Download old card</button><button id="original" type="button">Download actual CSV</button><button id="retain" type="button">Keep comparison record</button></div>
+          <div id="comparison"></div>
+          <label class="file secondary">Open old PNG<input id="old-card" type="file" accept="image/png,.png"></label>
+          <div id="old-result"></div>
+        </section>
+        <section class="panel" aria-labelledby="play-heading">
+          <div class="panel-title"><div><p class="kicker">Single round</p><h2 id="play-heading">Draw table</h2></div></div>
+          <div id="game"></div>
+        </section>
+      </div>
+      <div class="stack">
+        <section class="panel" aria-labelledby="deck-heading">
+          <div class="panel-title"><div><p class="kicker">Eight equal slots</p><h2 id="deck-heading">Ticket rack</h2></div><span id="seal" class="tag"></span></div>
+          <div id="rack"></div>
+          <div id="planner"></div>
+        </section>
+        <section class="panel" aria-labelledby="desk-heading">
+          <div class="panel-title"><div><p class="kicker">Independent plate reads</p><h2 id="desk-heading">Receiving desks</h2></div></div>
+          <div id="receivers"></div>
+        </section>
+      </div>
+    </div>
+    <canvas id="card" width="324" height="176" hidden></canvas>
+  </main>
+</body>
+</html>
